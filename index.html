@@ -27,6 +27,12 @@ p {
 function zegHallo() {
     document.getElementById("bericht").innerHTML =
     "Geweldig! Ik leer programmeren!";
+    function begroeten() {
+    let naam = document.getElementById("naam").value;
+
+    document.getElementById("begroeting").innerHTML =
+    "Hallo " + naam + "! Welkom op mijn website!";
+}
 }
 </script>
     
@@ -35,5 +41,10 @@ function zegHallo() {
     <p id="bericht">Dit is mijn eerste programmeerproject.</p>
     <p>Ik leer programmeren met HTML en CSS.</p>
     <button onclick="zegHallo()">Klik hier!</button>
+    <br><br>
+<input type="text" id="naam" placeholder="Vul je naam in">
+<button onclick="begroeten()">Begroet mij!</button>
+
+<p id="begroeting"></p>
 </body>
 </html>
