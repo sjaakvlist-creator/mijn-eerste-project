@@ -4,32 +4,66 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mijn eerste website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mijn eerste chatbot</title>
 
     <style>
         body {
             background-color: indigo;
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             text-align: center;
+            color: white;
+            padding: 30px;
         }
 
         h1 {
             color: yellow;
         }
 
-        p {
-            color: white;
-            font-size: 20px;
+        h2 {
+            color: yellow;
         }
 
-        button {
-            padding: 10px;
-            margin: 8px;
-            cursor: pointer;
+        #chatvenster {
+            background-color: white;
+            color: black;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 200px;
+            text-align: left;
         }
 
         input {
-            padding: 10px;
+            padding: 12px;
+            width: 60%;
+            max-width: 350px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: yellow;
+            color: indigo;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: orange;
+        }
+
+        .jij {
+            color: blue;
+        }
+
+        .bot {
+            color: darkgreen;
         }
     </style>
 
@@ -37,96 +71,94 @@
 
 <body>
 
-    <h1>Welkom op mijn website!</h1>
+    <h1>Welkom bij mijn chatbot!</h1>
 
-    <p id="bericht">
-        Dit is mijn eerste programmeerproject.
-    </p>
+    <p>Dit is mijn eerste eigen chatbot.</p>
 
-    <p>
-        Ik leer programmeren met HTML en CSS.
-    </p>
+    <h2>Stel mij een vraag</h2>
 
-    <button onclick="zegHallo()">
-        Klik hier!
-    </button>
+    <div id="chatvenster">
+        <p class="bot">
+            <b>Chatbot:</b> Hallo! Waarmee kan ik je helpen?
+        </p>
+    </div>
 
-    <br><br>
+    <input
+        type="text"
+        id="vraag"
+        placeholder="Typ hier je vraag..."
+        onkeydown="if(event.key === 'Enter') chatten()"
+    >
 
-    <input type="text" id="naam"
-           placeholder="Vul je naam in">
-
-    <button onclick="begroeten()">
-        Begroet mij!
-    </button>
-
-    <p id="begroeting"></p>
+    <button onclick="chatten()">Verstuur</button>
 
     <script>
 
-        <h2 style="color: yellow;">Mijn eerste chatbot</h2>
+        function chatten() {
 
-<div id="chat">
-    <p>Hallo! Ik ben jouw eerste chatbot.</p>
-</div>
+            let invoer = document.getElementById("vraag");
 
-<input type="text" id="vraag"
-       placeholder="Stel een vraag...">
+            let vraag = invoer.value.trim().toLowerCase();
 
-<button onclick="chatten()">Verstuur</button>
+            if (vraag === "") {
+                return;
+            }
 
-        function zegHallo() {
-            document.getElementById("bericht").textContent =
-            "Geweldig! Ik leer programmeren!";
+            let antwoord = "";
+
+            if (vraag.includes("hallo")) {
+                antwoord = "Hallo! Leuk dat je met mij praat!";
+            }
+
+            else if (vraag.includes("naam")) {
+                antwoord = "Ik ben jouw eerste chatbot!";
+            }
+
+            else if (vraag.includes("programmeren")) {
+                antwoord = "Programmeren is erg leuk om te leren!";
+            }
+
+            else if (vraag.includes("hoe gaat het")) {
+                antwoord = "Prima! Bedankt voor het vragen!";
+            }
+
+            else if (vraag.includes("ai")) {
+                antwoord = "AI betekent kunstmatige intelligentie!";
+            }
+
+            else {
+                antwoord = "Interessante vraag! Dat moet ik nog leren.";
+            }
+
+            let chatvenster = document.getElementById("chatvenster");
+
+            let vraagRegel = document.createElement("p");
+            vraagRegel.className = "jij";
+
+            let vraagLabel = document.createElement("b");
+            vraagLabel.textContent = "Jij: ";
+
+            vraagRegel.appendChild(vraagLabel);
+            vraagRegel.appendChild(document.createTextNode(invoer.value));
+
+            let antwoordRegel = document.createElement("p");
+            antwoordRegel.className = "bot";
+
+            let antwoordLabel = document.createElement("b");
+            antwoordLabel.textContent = "Chatbot: ";
+
+            antwoordRegel.appendChild(antwoordLabel);
+            antwoordRegel.appendChild(document.createTextNode(antwoord));
+
+            chatvenster.appendChild(vraagRegel);
+            chatvenster.appendChild(antwoordRegel);
+
+            invoer.value = "";
+            invoer.focus();
+
+            chatvenster.scrollTop = chatvenster.scrollHeight;
         }
 
-        function begroeten() {
-
-    let naam = document.getElementById("naam").value.trim();
-
-    if (naam === "") {
-        document.getElementById("begroeting").textContent =
-        "Vul eerst je naam in.";
-        return;
-    }
-
-    if (naam.toLowerCase() === "sjaak") {
-        document.getElementById("begroeting").textContent =
-        "Hallo Sjaak! Welkom, programmeur!";
-    } else {
-        document.getElementById("begroeting").textContent =
-        "Hallo " + naam + "! Leuk dat je er bent!";
-    }
-}
-
- function chatten() {
-
-    let vraag = document.getElementById("vraag").value.toLowerCase();
-
-    let antwoord = "";
-
-    if (vraag.includes("hallo")) {
-        antwoord = "Hallo! Leuk dat je met mij praat!";
-    }
-    else if (vraag.includes("naam")) {
-        antwoord = "Ik ben jouw eerste chatbot!";
-    }
-    else if (vraag.includes("programmeren")) {
-        antwoord = "Programmeren is erg leuk om te leren!";
-    }
-    else if (vraag.includes("hoe gaat het")) {
-        antwoord = "Prima! Bedankt voor het vragen!";
-    }
-    else {
-        antwoord = "Interessante vraag! Dat moet ik nog leren.";
-    }
-
-    document.getElementById("chat").innerHTML +=
-        "<p><b>Jij:</b> " + vraag + "</p>" +
-        "<p><b>Chatbot:</b> " + antwoord + "</p>";
-
-    document.getElementById("vraag").value = "";
-}       
     </script>
 
 </body>
