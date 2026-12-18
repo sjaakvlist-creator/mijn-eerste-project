@@ -67,21 +67,24 @@
         function zegHallo() {
             document.getElementById("bericht").textContent =
             "Geweldig! Ik leer programmeren!";
-        }
+       function begroeten() {
 
-        function begroeten() {
+    let naam = document.getElementById("naam").value.trim();
 
-            let naam = document.getElementById("naam").value.trim();
+    if (naam === "") {
+        document.getElementById("begroeting").textContent =
+        "Vul eerst je naam in.";
+        return;
+    }
 
-            if (naam === "") {
-                document.getElementById("begroeting").textContent =
-                "Vul eerst je naam in.";
-                return;
-            }
-
-            document.getElementById("begroeting").textContent =
-            "Hallo " + naam + "! Welkom op mijn website!";
-        }
+    if (naam.toLowerCase() === "sjaak") {
+        document.getElementById("begroeting").textContent =
+        "Hallo Sjaak! Welkom, programmeur!";
+    } else {
+        document.getElementById("begroeting").textContent =
+        "Hallo " + naam + "! Leuk dat je er bent!";
+    }
+}
 
     </script>
 
