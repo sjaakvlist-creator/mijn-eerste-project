@@ -64,6 +64,17 @@
 
     <script>
 
+        <h2 style="color: yellow;">Mijn eerste chatbot</h2>
+
+<div id="chat">
+    <p>Hallo! Ik ben jouw eerste chatbot.</p>
+</div>
+
+<input type="text" id="vraag"
+       placeholder="Stel een vraag...">
+
+<button onclick="chatten()">Verstuur</button>
+
         function zegHallo() {
             document.getElementById("bericht").textContent =
             "Geweldig! Ik leer programmeren!";
@@ -88,6 +99,34 @@
     }
 }
 
+ function chatten() {
+
+    let vraag = document.getElementById("vraag").value.toLowerCase();
+
+    let antwoord = "";
+
+    if (vraag.includes("hallo")) {
+        antwoord = "Hallo! Leuk dat je met mij praat!";
+    }
+    else if (vraag.includes("naam")) {
+        antwoord = "Ik ben jouw eerste chatbot!";
+    }
+    else if (vraag.includes("programmeren")) {
+        antwoord = "Programmeren is erg leuk om te leren!";
+    }
+    else if (vraag.includes("hoe gaat het")) {
+        antwoord = "Prima! Bedankt voor het vragen!";
+    }
+    else {
+        antwoord = "Interessante vraag! Dat moet ik nog leren.";
+    }
+
+    document.getElementById("chat").innerHTML +=
+        "<p><b>Jij:</b> " + vraag + "</p>" +
+        "<p><b>Chatbot:</b> " + antwoord + "</p>";
+
+    document.getElementById("vraag").value = "";
+}       
     </script>
 
 </body>
